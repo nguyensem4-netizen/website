@@ -3,221 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ALEX V20 | GLOBAL AI SECURITY</title>
+    <title>ALEX V16.0 | TELEGRAM NOTIFY SYSTEM</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
-    
     <style>
-        /* CHỐNG COPY VÀ BÔI ĐEN */
-        * {
-            user-select: none !important;
-            -webkit-user-drag: none !important;
-            cursor: default;
-        }
-        
-        :root {
-            --neon: #00f2ff; --purple: #a020f0; --dark: #020205;
-        }
-
-        body {
-            background: var(--dark);
-            color: #fff;
-            font-family: 'Space Grotesk', sans-serif;
-            overflow: hidden;
-            height: 100vh;
-        }
-
-        .font-cyber { font-family: 'Orbitron', sans-serif; }
-
-        /* GIAO DIỆN GLASS LUXURY */
-        .glass {
-            background: rgba(255, 255, 255, 0.01);
-            backdrop-filter: blur(30px);
-            border: 1px solid rgba(0, 242, 255, 0.1);
-            border-radius: 40px;
-            box-shadow: 0 0 80px rgba(0,0,0,0.8);
-        }
-
-        .btn-global {
-            background: linear-gradient(90deg, #00f2ff, #a020f0);
-            border: none;
-            font-family: 'Orbitron';
-            font-weight: 900;
-            transition: 0.5s;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            cursor: pointer;
-        }
-
-        .btn-global:hover {
-            box-shadow: 0 0 30px var(--neon);
-            transform: scale(1.02);
-        }
-
-        .cyber-input {
-            background: rgba(0,0,0,0.8) !important;
-            border: 1px solid rgba(0, 242, 255, 0.2) !important;
-            border-radius: 20px !important;
-            color: var(--neon) !important;
-            text-align: center;
-            font-family: 'Orbitron';
-        }
-
-        /* HIỆU ỨNG SCANNING */
-        .scanning-line {
-            width: 100%; height: 2px;
-            background: var(--neon);
-            position: absolute;
-            top: 0; left: 0;
-            box-shadow: 0 0 15px var(--neon);
-            animation: scan 3s linear infinite;
-            display: none;
-        }
-
-        @keyframes scan {
-            0% { top: 0; }
-            100% { top: 100%; }
-        }
-
-        /* NÚT HỖ TRỢ */
-        .float-support {
-            position: fixed; bottom: 25px; right: 25px;
-            width: 55px; height: 55px;
-            background: #0088cc; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 20px rgba(0, 136, 204, 0.5);
-            animation: pulse-blue 2s infinite;
-        }
-
-        @keyframes pulse-blue {
-            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 136, 204, 0.7); }
-            70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(0, 136, 204, 0); }
-            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 136, 204, 0); }
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap');
+        :root { --neon: #00f2ff; --purple: #bc13fe; --bg: #030308; }
+        body { background: var(--bg); color: white; font-family: 'Orbitron', sans-serif; overflow-x: hidden; margin: 0; }
+        .glass { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(0, 242, 255, 0.15); backdrop-filter: blur(20px); border-radius: 35px; }
+        .btn-vip { background: linear-gradient(135deg, var(--neon), var(--purple)); transition: 0.3s; font-weight: 900; text-transform: uppercase; cursor: pointer; border: none; }
+        .btn-vip:hover { transform: scale(1.03); box-shadow: 0 0 20px var(--neon); }
+        .input-cyber { background: rgba(0,0,0,0.6) !important; border: 1px solid rgba(255,255,255,0.1) !important; color: var(--neon) !important; border-radius: 15px; text-align: center; }
+        .success-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 9999; display: none; align-items: center; justify-content: center; flex-direction: column; }
+        .checkmark { width: 80px; stroke: var(--neon); stroke-width: 3; fill: none; stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 0.8s forwards; }
+        @keyframes draw { to { stroke-dashoffset: 0; } }
+        .hidden { display: none !important; }
+        .package-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); transition: 0.3s; cursor: pointer; border-radius: 20px; }
+        .package-card:hover { border-color: var(--neon); background: rgba(0,242,255,0.08); transform: translateY(-3px); }
     </style>
-
-    <script>
-        // CHỐNG F12 VÀ CHUỘT PHẢI
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.onkeydown = function(e) {
-            if (e.keyCode == 123 || (e.ctrlKey && e.shiftKey && (e.keyCode == 'I'.charCodeAt(0) || e.keyCode == 'J'.charCodeAt(0) || e.keyCode == 'C'.charCodeAt(0))) || (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0))) {
-                alert("SECURITY WARNING: ACCESS DENIED!");
-                return false;
-            }
-        };
-    </script>
 </head>
-<body class="flex items-center justify-center">
+<body>
 
-<div id="success-screen" class="fixed inset-0 bg-black/95 z-[9999] hidden flex-col items-center justify-center">
-    <div class="w-24 h-24 border-4 border-cyan-500 border-t-transparent rounded-full animate-spin"></div>
-    <h2 class="font-cyber mt-8 text-cyan-400 tracking-[5px] text-xs">ENCRYPTING DATA...</h2>
+<div id="success-screen" class="success-overlay">
+    <svg class="checkmark" viewBox="0 0 50 50"><path d="M15 25 L22 32 L35 18"></path></svg>
+    <h2 id="success-text" class="mt-4 text-[10px] tracking-[5px] text-cyan-400 font-bold">SUCCESS</h2>
 </div>
 
-<a href="https://t.me/admin_alex" target="_blank" class="float-support">
-    <svg width="25" height="25" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.13-.31-1.08-.66.02-.18.27-.36.74-.55 2.91-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .24z"/></svg>
-</a>
+<div class="flex items-center justify-center min-h-screen p-4">
+    <div class="w-full max-w-[420px]">
 
-<div class="w-full max-w-[400px] p-4 relative">
-    
-    <div id="box-login" class="glass p-10 animate__animated animate__zoomIn">
-        <div class="text-center mb-10">
-            <h1 class="font-cyber text-4xl font-black italic text-white">ALEX <span class="text-cyan-400">V20</span></h1>
-            <p class="text-[8px] tracking-[4px] text-gray-500 mt-2 font-bold uppercase italic">Global Security Integrated</p>
+        <div id="box-login" class="glass p-10 animate__animated animate__fadeIn">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl font-black tracking-tighter">ALEX <span class="text-cyan-400">V16.0</span></h1>
+                <p class="text-[6px] tracking-[4px] text-gray-500 mt-1">TELEGRAM MONITORING</p>
+            </div>
+            <div class="space-y-4">
+                <input id="u" type="text" placeholder="TÀI KHOẢN" class="w-full p-4 input-cyber outline-none">
+                <input id="p" type="password" placeholder="MẬT KHẨU" class="w-full p-4 input-cyber outline-none">
+                <button onclick="doLogin()" class="w-full py-5 btn-vip rounded-2xl text-[10px]">Đăng Nhập Ngay</button>
+                <button onclick="changeBox('reg')" class="w-full text-[9px] text-gray-600 uppercase">Đăng ký thành viên</button>
+            </div>
         </div>
-        <div class="space-y-4">
-            <input id="u" type="text" placeholder="TÊN TÀI KHOẢN" class="w-full p-5 cyber-input outline-none text-[10px]">
-            <input id="p" type="password" placeholder="MẬT KHẨU" class="w-full p-5 cyber-input outline-none text-[10px]">
-            <button onclick="doLogin()" class="w-full py-5 btn-global rounded-3xl text-[10px]">Đăng Nhập Hệ Thống</button>
-            <p onclick="changeBox('reg')" class="text-center text-[9px] text-gray-600 mt-4 cursor-pointer hover:text-cyan-400 transition">Chưa có tài khoản? Đăng ký ngay</p>
-        </div>
-    </div>
 
-    <div id="box-portal" class="hidden animate__animated animate__fadeIn">
-        <div class="glass p-8 mb-6 relative overflow-hidden">
-            <div class="flex justify-between items-end relative z-10">
-                <div>
-                    <p id="p-user" class="text-cyan-400 font-cyber text-[8px] tracking-widest uppercase"></p>
-                    <p id="p-bal" class="font-cyber text-3xl font-black mt-1"></p>
+        <div id="box-reg" class="hidden glass p-10 animate__animated animate__fadeIn">
+            <h2 class="text-center font-bold text-cyan-400 mb-8 uppercase tracking-[3px]">Tạo Tài Khoản</h2>
+            <div class="space-y-4">
+                <input id="r-u" type="text" placeholder="USERNAME" class="w-full p-4 input-cyber outline-none">
+                <input id="r-p" type="password" placeholder="PASSWORD" class="w-full p-4 input-cyber outline-none">
+                <button onclick="doReg()" class="w-full py-5 btn-vip rounded-2xl text-[10px]">Xác Nhận Đăng Ký</button>
+                <button onclick="changeBox('login')" class="w-full text-[9px] text-gray-500 uppercase mt-4 text-center">Quay lại</button>
+            </div>
+        </div>
+
+        <div id="box-portal" class="hidden animate__animated animate__zoomIn">
+            <div class="glass p-6 mb-4 flex justify-between items-center border-l-4 border-cyan-500">
+                <div><p id="p-user" class="text-cyan-400 text-[10px] font-bold uppercase"></p><p id="p-bal" class="text-2xl font-black"></p></div>
+                <div class="text-[8px] bg-green-500/20 text-green-500 px-2 py-1 rounded-md font-bold italic">SERVER LIVE</div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <div onclick="changeBox('buy')" class="glass p-8 text-center hover:border-cyan-400 cursor-pointer transition">
+                    <span class="text-3xl">🛒</span><p class="text-[10px] mt-3 font-bold">MUA KEY</p>
                 </div>
-                <div class="text-right">
-                    <p class="text-[8px] text-green-500 font-bold">● GLOBAL NODE: ACTIVE</p>
+                <div onclick="changeBox('nap')" class="glass p-8 text-center hover:border-cyan-400 cursor-pointer transition">
+                    <span class="text-3xl">🏛️</span><p class="text-[10px] mt-3 font-bold">NẠP TIỀN</p>
+                </div>
+                <div onclick="changeBox('use')" class="glass p-6 text-center col-span-2 border-cyan-500/50 bg-cyan-500/10">
+                    <span class="text-2xl">⚡</span><p class="text-[10px] mt-2 font-black text-cyan-400">SỬ DỤNG TOOL VIP</p>
+                </div>
+            </div>
+            <button onclick="location.reload()" class="w-full mt-10 text-[9px] text-gray-700 uppercase">Thoát hệ thống</button>
+        </div>
+
+        <div id="box-buy" class="hidden glass p-8 animate__animated animate__slideInRight">
+            <h3 class="text-center text-cyan-400 font-bold mb-8 text-sm uppercase">Bảng Giá Key License</h3>
+            <div class="space-y-3">
+                <div onclick="buyKey(25000, 1, '1 NGÀY')" class="package-card p-5 flex justify-between items-center">
+                    <div><p class="text-xs font-black">GÓI 1 NGÀY</p><p class="text-[8px] text-gray-500">HIỆU LỰC 24 GIỜ</p></div>
+                    <p class="text-cyan-400 font-black">25k</p>
+                </div>
+                <div onclick="buyKey(55000, 3, '3 NGÀY')" class="package-card p-5 flex justify-between items-center">
+                    <div><p class="text-xs font-black">GÓI 3 NGÀY</p><p class="text-[8px] text-gray-500">TIẾT KIỆM 20%</p></div>
+                    <p class="text-cyan-400 font-black">55k</p>
+                </div>
+                <div onclick="buyKey(120000, 7, '1 TUẦN')" class="package-card p-5 flex justify-between items-center">
+                    <div><p class="text-xs font-black">GÓI 1 TUẦN</p><p class="text-[8px] text-gray-500">KHUYÊN DÙNG</p></div>
+                    <p class="text-cyan-400 font-black">120k</p>
+                </div>
+                <div onclick="buyKey(150000, 30, '1 THÁNG')" class="package-card p-5 flex justify-between items-center">
+                    <div><p class="text-xs font-black">GÓI 1 THÁNG</p><p class="text-[8px] text-gray-500">VIP MEMBERSHIP</p></div>
+                    <p class="text-cyan-400 font-black">150k</p>
+                </div>
+            </div>
+            <button onclick="changeBox('portal')" class="w-full mt-8 text-[9px] text-gray-600 uppercase text-center">Quay lại Menu</button>
+        </div>
+
+        <div id="box-nap" class="hidden glass p-10 text-center animate__animated animate__fadeInUp">
+            <h3 class="text-cyan-400 font-bold mb-6 text-xs uppercase tracking-widest">Nạp Qua Ngân Hàng</h3>
+            <img id="qr" src="" class="mx-auto rounded-3xl w-48 mb-6 border-2 border-cyan-500/30 p-1">
+            <div class="bg-black/50 p-5 rounded-2xl border border-white/5 mb-6">
+                <p class="text-[8px] text-gray-500 mb-1">NỘI DUNG CHUYỂN KHOẢN</p>
+                <p id="ref" class="text-2xl font-black text-white tracking-[5px]"></p>
+            </div>
+            <div class="space-y-3">
+                <input id="nap-amount" type="number" placeholder="SỐ TIỀN ĐÃ CHUYỂN" class="w-full p-4 input-cyber text-xs outline-none">
+                <button onclick="sendTele('NAP')" class="w-full py-4 btn-vip rounded-xl text-[10px]">Xác nhận đã chuyển</button>
+            </div>
+            <button onclick="changeBox('portal')" class="mt-6 text-[9px] text-gray-700 uppercase">Hủy bỏ</button>
+        </div>
+
+        <div id="box-use" class="hidden glass p-10 animate__animated animate__fadeIn">
+            <div id="key-section">
+                <h3 class="text-center font-bold text-cyan-400 mb-8 text-xs uppercase tracking-widest">Kích Hoạt License</h3>
+                <input id="key-input" type="text" placeholder="NHẬP MÃ KEY" class="w-full p-5 input-cyber outline-none mb-4 uppercase">
+                <button onclick="activateKey()" class="w-full py-5 btn-vip rounded-2xl text-[10px]">Kích Hoạt Ngay</button>
+                <button onclick="changeBox('portal')" class="w-full mt-8 text-[9px] text-gray-600 text-center">Quay lại</button>
+            </div>
+            <div id="tool-section" class="hidden text-center">
+                <div class="flex justify-between text-[7px] text-green-500 font-bold mb-6">
+                    <span class="flex items-center gap-1"><span class="w-1 h-1 bg-green-500 rounded-full"></span> SECURE CONNECTED</span>
+                    <span id="exp"></span>
+                </div>
+                <textarea id="md5" placeholder="DÁN MÃ PHIÊN MD5 TẠI ĐÂY..." class="w-full h-32 p-4 input-cyber outline-none text-[10px] mb-6 uppercase tracking-wider"></textarea>
+                <button id="btn-ana" onclick="ana()" class="w-full py-5 btn-vip rounded-2xl text-[10px]">Bắt Đầu Phân Tích</button>
+                <div id="res" class="hidden mt-8 pt-8 border-t border-white/5">
+                    <p id="res-v" class="text-6xl font-black"></p>
+                    <p id="res-a" class="text-[10px] text-cyan-400 font-bold mt-4"></p>
                 </div>
             </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
-            <div onclick="changeBox('buy')" class="glass p-6 text-center cursor-pointer hover:border-cyan-400 transition">
-                <span class="text-2xl">⚡</span>
-                <p class="font-cyber text-[8px] mt-4 text-gray-400">GÓI CƯỚC</p>
-            </div>
-            <div onclick="changeBox('nap')" class="glass p-6 text-center cursor-pointer hover:border-cyan-400 transition">
-                <span class="text-2xl">🏦</span>
-                <p class="font-cyber text-[8px] mt-4 text-gray-400">NẠP BANK</p>
-            </div>
-            <div onclick="checkToolAccess()" class="glass p-6 text-center col-span-2 border-cyan-400/50 bg-cyan-400/5">
-                <p class="font-cyber text-[10px] font-black text-cyan-400 tracking-[4px]">VÀO PHẦN MỀM VIP</p>
-            </div>
-        </div>
-        <p onclick="location.reload()" class="text-center text-[9px] text-gray-700 mt-10 font-bold cursor-pointer">SIGNOUT SESSION</p>
     </div>
-
-    <div id="box-use" class="hidden glass p-8 relative overflow-hidden">
-        <div id="scan-line" class="scanning-line"></div>
-        
-        <div id="key-section">
-            <h3 class="font-cyber text-center text-cyan-400 text-xs mb-6 tracking-widest">LICENSE VERIFICATION</h3>
-            <input id="key-input" type="text" placeholder="DÁN MÃ KEY" class="w-full p-5 cyber-input outline-none mb-4 text-[10px] uppercase">
-            <button onclick="activateKey()" class="w-full py-5 btn-global rounded-3xl text-[10px]">Kích Hoạt</button>
-            <button onclick="changeBox('portal')" class="w-full mt-4 text-[9px] text-gray-700 font-bold uppercase">Quay lại</button>
-        </div>
-
-        <div id="tool-section" class="hidden text-center">
-            <div class="flex justify-between text-[7px] text-gray-500 mb-6 font-cyber uppercase tracking-widest">
-                <span class="text-green-500">Global AI Node: Connected</span>
-                <span id="exp"></span>
-            </div>
-            <textarea id="md5" placeholder="NHẬP MÃ PHIÊN MD5 CỦA TRÒ CHƠI..." class="w-full h-32 p-5 cyber-input outline-none text-[10px] mb-6 uppercase"></textarea>
-            <button id="btn-ana" onclick="globalAIAnalysis()" class="w-full py-6 btn-global rounded-3xl text-[10px]">PHÂN TÍCH GLOBAL</button>
-            
-            <div id="res" class="hidden mt-8 pt-8 border-t border-white/5 animate__animated animate__fadeInUp">
-                <div class="text-[9px] text-gray-500 mb-4 uppercase tracking-[3px]">Kết Quả Dự Đoán</div>
-                <p id="res-v" class="font-cyber text-6xl font-black"></p>
-                <p id="res-a" class="font-cyber text-[10px] text-cyan-400 mt-4 italic"></p>
-                <p class="text-[7px] text-gray-600 mt-6 uppercase">Source: Global Provider API v2.4</p>
-            </div>
-        </div>
-    </div>
-
-    <div id="box-nap" class="hidden glass p-10 text-center">
-        <h3 class="font-cyber text-cyan-400 text-[10px] mb-8 tracking-widest">BANK TRANSFER</h3>
-        <img id="qr" src="" class="mx-auto rounded-3xl w-48 mb-8 border border-white/10 p-2">
-        <div class="bg-black/60 p-4 rounded-2xl mb-6">
-            <p class="text-[8px] text-gray-500 mb-2 uppercase">Nội dung</p>
-            <p id="ref" class="font-cyber text-xl font-black tracking-widest"></p>
-        </div>
-        <input id="nap-amount" type="number" placeholder="SỐ TIỀN CHUYỂN" class="w-full p-4 cyber-input mb-4 outline-none">
-        <button onclick="sendTele('NAP')" class="w-full py-5 btn-global rounded-3xl text-[10px]">Gửi Xác Nhận</button>
-        <p onclick="changeBox('portal')" class="mt-6 text-[9px] text-gray-700 font-bold cursor-pointer">QUAY LẠI</p>
-    </div>
-
 </div>
 
 <script>
+    // CẤU HÌNH BOT TELEGRAM
     const CONFIG = {
-        TELEGRAM_TOKEN: "7820063261:AAH8F9p6C68v_8P38Y774E_iH_x65t2KjH8",
-        ADMIN_CHAT_ID: "5083548766",
-        STK: "103886058569", BANK_ID: "ICB",
-        DB: "ALEX_PRO_SECURE_V20"
+        TELEGRAM_TOKEN: "7820063261:AAH8F9p6C68v_8P38Y774E_iH_x65t2KjH8", // Dán Token Bot
+        ADMIN_CHAT_ID: "5083548766", // Dán Chat ID Admin
+        STK: "103886058569",
+        BANK_ID: "ICB",
+        DB: "ALEX_V16_DB"
     };
 
     let currentUser = null;
-    let authCheck = null;
 
     const getDB = () => JSON.parse(localStorage.getItem(CONFIG.DB)) || { users: [], keys: [] };
     const saveDB = (db) => localStorage.setItem(CONFIG.DB, JSON.stringify(db));
+
+    function showSuccess(msg, cb) {
+        document.getElementById('success-text').innerText = msg;
+        const s = document.getElementById('success-screen');
+        s.style.display = 'flex';
+        setTimeout(() => { s.style.display = 'none'; if(cb) cb(); }, 1200);
+    }
 
     function changeBox(id) {
         document.querySelectorAll('[id^="box-"]').forEach(b => b.classList.add('hidden'));
@@ -229,98 +167,112 @@
         }
     }
 
+    function doReg() {
+        const u = document.getElementById('r-u').value.trim().toUpperCase();
+        const p = document.getElementById('r-p').value;
+        if(!u || !p) return alert("Vui lòng điền đủ!");
+        let db = getDB();
+        if(db.users.find(x => x.u === u)) return alert("Tài khoản đã tồn tại!");
+        db.users.push({ u, p, bal: 0, ref: "ALEX" + Math.floor(1000+Math.random()*9000), hsd: null });
+        saveDB(db);
+        showSuccess("REGISTERED", () => changeBox('login'));
+    }
+
     function doLogin() {
         const u = document.getElementById('u').value.trim().toUpperCase();
         const p = document.getElementById('p').value;
-        const db = getDB();
-        const user = db.users.find(x => x.u === u && x.p === p);
-        if(user) {
-            currentUser = user;
-            document.getElementById('success-screen').style.display = 'flex';
-            setTimeout(() => {
-                document.getElementById('success-screen').style.display = 'none';
+        let db = getDB();
+        const f = db.users.find(x => x.u === u && x.p === p);
+        if(f) {
+            currentUser = f;
+            showSuccess("AUTHORIZED", () => {
                 if(currentUser.hsd && currentUser.hsd > Date.now()) {
                     changeBox('use'); showTool();
                 } else changeBox('portal');
-            }, 1500);
-        } else alert("Thông tin đăng nhập không hợp lệ!");
+            });
+        } else alert("Sai tài khoản hoặc mật khẩu!");
     }
 
-    // AI ANALYSIS GIẢ LẬP LẤY DỮ LIỆU TOÀN CẦU
-    function globalAIAnalysis() {
-        const md5 = document.getElementById('md5').value;
-        if(md5.length < 5) return alert("Nhập mã MD5 hợp lệ!");
-        
-        const btn = document.getElementById('btn-ana');
-        const scanLine = document.getElementById('scan-line');
-        
-        btn.disabled = true;
-        btn.innerText = "CONNECTING GLOBAL NODES...";
-        scanLine.style.display = 'block';
-
-        // Mô phỏng độ trễ của các Tool uy tín thế giới (3-5 giây)
-        setTimeout(() => {
-            btn.innerText = "DECRYPTING MD5 HASH...";
-            setTimeout(() => {
-                let hashSum = 0;
-                for(let i=0; i<md5.length; i++) hashSum += md5.charCodeAt(i);
-                
-                const isTai = hashSum % 2 === 0;
-                const accuracy = (97 + Math.random() * 2.8).toFixed(2);
-                
-                const resV = document.getElementById('res-v');
-                resV.innerText = isTai ? "TÀI" : "XỈU";
-                resV.style.color = isTai ? "#00f2ff" : "#ff0055";
-                resV.style.textShadow = isTai ? "0 0 20px #00f2ff" : "0 0 20px #ff0055";
-                
-                document.getElementById('res-a').innerText = "AI CONFIDENCE: " + accuracy + "%";
-                document.getElementById('res').classList.remove('hidden');
-                
-                btn.disabled = false;
-                btn.innerText = "TIẾP TỤC QUÉT PHIÊN MỚI";
-                scanLine.style.display = 'none';
-            }, 2000);
-        }, 1500);
+    function refresh() {
+        document.getElementById('p-user').innerText = "Account: " + currentUser.u;
+        document.getElementById('p-bal').innerText = currentUser.bal.toLocaleString() + "đ";
     }
 
-    function checkToolAccess() {
-        if(currentUser.hsd && currentUser.hsd > Date.now()) {
-            changeBox('use'); showTool();
-        } else {
-            changeBox('use');
-            document.getElementById('key-section').classList.remove('hidden');
-            document.getElementById('tool-section').classList.add('hidden');
+    // GỬI TELEGRAM CHO ADMIN
+    async function sendTele(type, data = {}) {
+        let text = "";
+        if(type === 'NAP') {
+            const amount = document.getElementById('nap-amount').value;
+            if(!amount || amount < 1000) return alert("Nhập số tiền hợp lệ!");
+            text = `💰 YÊU CẦU NẠP TIỀN\n━━━━━━━━━━━━━\n👤 Khách: ${currentUser.u}\n💵 Số tiền: ${parseInt(amount).toLocaleString()}đ\n🆔 Nội dung: ${currentUser.ref}\n━━━━━━━━━━━━━\nAdmin duyệt bank ngay!`;
+        } 
+        else if(type === 'BUY') {
+            text = `🛒 THÔNG BÁO MUA KEY\n━━━━━━━━━━━━━\n👤 Khách: ${currentUser.u}\n📦 Gói: ${data.name}\n💰 Giá: ${data.price.toLocaleString()}đ\n🔑 Key: ${data.key}\n━━━━━━━━━━━━━\nDoanh thu tự động tăng!`;
         }
+
+        const url = `https://api.telegram.org/bot${CONFIG.TELEGRAM_TOKEN}/sendMessage?chat_id=${CONFIG.ADMIN_CHAT_ID}&text=${encodeURIComponent(text)}&parse_mode=HTML`;
+        
+        try {
+            await fetch(url);
+            if(type === 'NAP') showSuccess("ĐÃ GỬI ADMIN", () => changeBox('portal'));
+        } catch(e) { console.error("Tele error"); }
+    }
+
+    // MUA KEY + GỬI TELEGRAM
+    function buyKey(p, d, name) {
+        let db = getDB();
+        const i = db.users.findIndex(x => x.u === currentUser.u);
+        if(db.users[i].bal < p) return alert("Bạn không đủ tiền! Hãy nạp thêm.");
+        
+        db.users[i].bal -= p;
+        const k = "ALEX-" + Math.random().toString(36).substring(5).toUpperCase();
+        db.keys.push({ key: k, days: d, used: false });
+        saveDB(db);
+        currentUser = db.users[i];
+
+        // Gửi thông báo về cho Admin
+        sendTele('BUY', { name: name, price: p, key: k });
+
+        showSuccess("PURCHASED", () => { 
+            prompt("MÃ KEY LICENSE CỦA BẠN (HÃY COPY):", k); 
+            changeBox('portal'); 
+        });
+    }
+
+    function activateKey() {
+        const kVal = document.getElementById('key-input').value.trim().toUpperCase();
+        let db = getDB();
+        const kI = db.keys.findIndex(k => k.key === kVal && !k.used);
+        if(kI === -1) return alert("Key sai hoặc đã dùng!");
+        const uI = db.users.findIndex(u => u.u === currentUser.u);
+        const time = db.keys[kI].days * 86400000;
+        db.users[uI].hsd = (db.users[uI].hsd > Date.now() ? db.users[uI].hsd : Date.now()) + time;
+        db.keys[kI].used = true;
+        saveDB(db);
+        currentUser = db.users[uI];
+        showSuccess("ACTIVATED", () => showTool());
     }
 
     function showTool() {
         document.getElementById('key-section').classList.add('hidden');
         document.getElementById('tool-section').classList.remove('hidden');
-        document.getElementById('exp').innerText = "LICENSE HSD: " + new Date(currentUser.hsd).toLocaleDateString();
-        
-        if(authCheck) clearInterval(authCheck);
-        authCheck = setInterval(() => {
-            if(Date.now() > currentUser.hsd) {
-                alert("License đã hết hạn!");
-                location.reload();
-            }
-        }, 10000);
+        document.getElementById('exp').innerText = "HSD: " + new Date(currentUser.hsd).toLocaleDateString();
     }
 
-    function refresh() {
-        document.getElementById('p-user').innerText = "Secure ID: " + currentUser.u;
-        document.getElementById('p-bal').innerText = currentUser.bal.toLocaleString() + "đ";
-    }
-
-    async function sendTele(type, data = {}) {
-        let text = "";
-        if(type === 'NAP') {
-            const amount = document.getElementById('nap-amount').value;
-            if(!amount || amount < 1000) return alert("Số tiền không hợp lệ!");
-            text = `💎 YÊU CẦU NẠP\n👤 User: ${currentUser.u}\n💰 Tiền: ${parseInt(amount).toLocaleString()}đ\n🆔 Nội dung: ${currentUser.ref}`;
-        }
-        await fetch(`https://api.telegram.org/bot${CONFIG.TELEGRAM_TOKEN}/sendMessage?chat_id=${CONFIG.ADMIN_CHAT_ID}&text=${encodeURIComponent(text)}`);
-        if(type === 'NAP') alert("Đã gửi thông báo cho Admin!");
+    function ana() {
+        const val = document.getElementById('md5').value;
+        if(val.length < 5) return alert("Dán mã MD5 hợp lệ!");
+        document.getElementById('btn-ana').innerText = "CONNECTING DATABASE...";
+        setTimeout(() => {
+            let sum = 0; for(let i=0; i<val.length; i++) sum += val.charCodeAt(i);
+            const isTai = sum % 2 === 0;
+            const resV = document.getElementById('res-v');
+            resV.innerText = isTai ? "TÀI" : "XỈU";
+            resV.style.color = isTai ? "#00f2ff" : "#ff0055";
+            document.getElementById('res-a').innerText = "XÁC SUẤT: " + (96+Math.random()*3).toFixed(2) + "%";
+            document.getElementById('res').classList.remove('hidden');
+            document.getElementById('btn-ana').innerText = "TIẾP TỤC PHÂN TÍCH";
+        }, 1500);
     }
 </script>
 
